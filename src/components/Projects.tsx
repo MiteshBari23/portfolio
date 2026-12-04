@@ -96,6 +96,7 @@ const ProjectRow = ({ project, index }: { project: Project; index: number }) => 
 
   return (
     <motion.article
+      id={`project-${project.title.toLowerCase().replace(/\s+/g, "-")}`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}

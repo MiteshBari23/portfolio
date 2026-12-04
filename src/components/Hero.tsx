@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { WordsPullUp } from "./animations";
 import { NowCard } from "./NowCard";
+import { HeroTerminal } from "./HeroTerminal";
 
 const blobs = [
   { c: "rgba(190,160,80,1)", cls: "w-[45vw] h-[45vw] top-[5%] left-[10%]", d: 24, path: { x: [0, 60, -20, 0], y: [0, 40, -30, 0] } },
@@ -55,6 +56,11 @@ export const Hero: React.FC = () => {
           <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase" style={{ color: "rgba(225,224,204,0.6)" }}>
             {portfolioData.location}
           </p>
+        </div>
+
+        {/* Terminal — tablet/desktop, fills the space above the name */}
+        <div className="hidden md:block [@media(max-height:640px)]:!hidden absolute z-10 top-24 lg:top-28 left-6 md:left-10 w-[calc(100%-290px-6rem)] lg:w-[460px]">
+          <HeroTerminal />
         </div>
 
         {/* Now card — tablet/desktop */}
