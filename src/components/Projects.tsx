@@ -1,147 +1,219 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Github } from "lucide-react";
+import { ArrowUpRight, Github, Download } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
-const ProjectLinks = ({ project }: { project: (typeof portfolioData.projects)[number] }) => (
-  <div className="flex items-center gap-4">
-    {project.link && (
-      <span className="inline-flex items-center gap-2 text-sm text-primary">
-        Visit
-        <ArrowRight className="w-4 h-4" style={{ transform: "rotate(-45deg)" }} />
-      </span>
-    )}
-    {project.github && (
-      <span className="inline-flex items-center gap-2 text-sm text-gray-400">
-        <Github className="w-4 h-4" />
-        Code
-      </span>
-    )}
-  </div>
+type Project = {
+  id: number;
+  title: string;
+  subtitle?: string;
+  description: string;
+  highlights?: string[];
+  period: string;
+  version?: string;
+  tags: string[];
+  github?: string;
+  link?: string;
+  image: string;
+  imageFit?: string;
+  installs?: string;
+  install?: { chrome?: string; edge?: string; steps?: string[] };
+};
+
+const CREAM = "#E1E0CC";
+const MUTED = "rgba(225,224,204,0.55)";
+const HAIRLINE = "rgba(225,224,204,0.12)";
+
+const TextLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group/link inline-flex items-center gap-1.5 text-sm pb-0.5 border-b transition-colors"
+    style={{ color: CREAM, borderColor: "rgba(225,224,204,0.25)" }}
+  >
+    {children}
+  </a>
 );
 
+const InstallBlock = ({ project }: { project: Project }) => {
+  const install = project.install;
+  if (!install) return null;
+  const stores = [
+    install.chrome && { label: "Chrome Web Store", href: install.chrome },
+    install.edge && { label: "Edge Add-ons", href: install.edge },
+  ].filter(Boolean) as { label: string; href: string }[];
+
+  return (
+    <div className="mt-8 pt-6 border-t" style={{ borderColor: HAIRLINE }}>
+      <div className="flex items-center gap-2 mb-4">
+        <Download className="w-3.5 h-3.5" style={{ color: MUTED }} />
+        <span className="text-[10px] tracking-[0.3em] uppercase" style={{ color: MUTED }}>
+          Install
+        </span>
+      </div>
+
+      {stores.length > 0 && (
+        <div className="flex flex-wrap gap-x-6 gap-y-3 mb-5">
+          {stores.map((s) => (
+            <TextLink key={s.label} href={s.href}>
+              {s.label}
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+            </TextLink>
+          ))}
+        </div>
+      )}
+
+      {install.steps && install.steps.length > 0 && (
+        <>
+          {stores.length > 0 && (
+            <p className="text-xs mb-3" style={{ color: MUTED }}>
+              Or load it from source:
+            </p>
+          )}
+          <ol className="space-y-2">
+            {install.steps.map((step, i) => (
+              <li key={step} className="flex gap-3 text-sm text-gray-400">
+                <span className="font-mono text-xs pt-0.5" style={{ color: MUTED }}>
+                  {i + 1}.
+                </span>
+                {i === 0 && step.startsWith("git ") ? (
+                  <code className="font-mono text-xs text-gray-300 break-all pt-0.5">{step}</code>
+                ) : (
+                  <span>{step}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </div>
+  );
+};
+
+const ProjectRow = ({ project, index }: { project: Project; index: number }) => {
+  const href = project.link || project.github;
+  const reversed = index % 2 === 1;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="group grid md:grid-cols-12 gap-8 md:gap-12 py-14 md:py-20 border-t items-center"
+      style={{ borderColor: HAIRLINE }}
+    >
+      {/* Image */}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={project.title}
+        className={`md:col-span-7 block overflow-hidden rounded-xl ${reversed ? "md:order-2" : ""}`}
+      >
+        <img
+          src={project.image}
+          alt={project.title}
+          loading="lazy"
+          className={`w-full transition-all duration-700 ease-out group-hover:scale-[1.03] ${
+            project.imageFit === "contain"
+              ? "h-auto"
+              : "aspect-[16/10] object-cover opacity-80 group-hover:opacity-100"
+          }`}
+        />
+      </a>
+
+      {/* Text */}
+      <div className={`md:col-span-5 ${reversed ? "md:order-1" : ""}`}>
+        <div className="flex items-baseline gap-4 mb-5">
+          <span className="font-serif italic text-4xl md:text-5xl leading-none" style={{ color: "rgba(225,224,204,0.25)" }}>
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="text-xs font-mono" style={{ color: MUTED }}>
+            {project.period}
+            {project.version && <span> · {project.version}</span>}
+          </span>
+        </div>
+
+        <h3 className="text-3xl md:text-4xl font-normal mb-2" style={{ color: CREAM }}>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+            {project.title}
+          </a>
+        </h3>
+        {project.subtitle && (
+          <p className="font-serif italic text-base md:text-lg mb-4" style={{ color: MUTED }}>
+            {project.subtitle}
+          </p>
+        )}
+
+        {project.installs && (
+          <p className="text-sm mb-4" style={{ color: CREAM }}>
+            <span className="text-2xl font-normal mr-1.5">{project.installs}</span>
+            <span style={{ color: MUTED }}>installs</span>
+          </p>
+        )}
+
+        <p className="text-sm md:text-base text-gray-400 leading-relaxed mb-5">{project.description}</p>
+
+        {project.highlights && (
+          <ul className="space-y-1.5 mb-5">
+            {project.highlights.map((h) => (
+              <li key={h} className="flex gap-3 text-sm text-gray-400 leading-relaxed">
+                <span className="mt-2 w-3 h-px shrink-0" style={{ background: MUTED }} />
+                {h}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p className="text-xs font-mono mb-7 leading-relaxed" style={{ color: MUTED }}>
+          {project.tags.join("  /  ")}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-6">
+          {project.link && (
+            <TextLink href={project.link}>
+              Live site
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+            </TextLink>
+          )}
+          {project.github && (
+            <TextLink href={project.github}>
+              <Github className="w-3.5 h-3.5" />
+              Source
+            </TextLink>
+          )}
+        </div>
+
+        <InstallBlock project={project} />
+      </div>
+    </motion.article>
+  );
+};
+
 export const Projects = () => {
-  const [featured, ...rest] = portfolioData.projects;
+  const projects = portfolioData.projects as Project[];
 
   return (
     <section id="projects" className="bg-black py-24 md:py-32 px-4 md:px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-16 text-center">
-          <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase mb-6" style={{ color: "rgba(225,224,204,0.6)" }}>
-            Selected work
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-16 md:mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase mb-6" style={{ color: "rgba(225,224,204,0.6)" }}>
+              Selected work
+            </p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal" style={{ color: CREAM }}>
+              Things I have <span className="font-serif italic">built.</span>
+            </h2>
+          </div>
+          <p className="text-xs font-mono" style={{ color: MUTED }}>
+            {String(projects.length).padStart(2, "0")} projects
           </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal" style={{ color: "#E1E0CC" }}>
-            Things I have <span className="font-serif italic">built.</span>
-          </h2>
         </div>
 
-        {featured && (
-          <motion.a
-            href={featured.link || featured.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative grid md:grid-cols-2 rounded-[2rem] overflow-hidden bg-[#101010] mb-3 md:mb-4"
-          >
-            <div className="relative aspect-[16/10] md:aspect-auto overflow-hidden bg-[#0a0a0a]">
-              <img
-                src={featured.image}
-                alt={featured.title}
-                className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#101010]/20" />
-              <span
-                className="absolute top-5 left-5 text-[10px] tracking-[0.25em] uppercase px-3 py-1 rounded-full border"
-                style={{ borderColor: "rgba(222,219,200,0.25)", color: "rgba(225,224,204,0.8)", background: "rgba(0,0,0,0.35)" }}
-              >
-                Featured
-              </span>
-            </div>
-
-            <div className="p-8 md:p-10 flex flex-col justify-center">
-              <div className="flex items-start justify-between gap-4 mb-3">
-                <h3 className="text-2xl md:text-3xl font-normal" style={{ color: "#E1E0CC" }}>
-                  {featured.title}
-                </h3>
-                <span className="text-xs text-gray-500 font-mono whitespace-nowrap">{featured.period}</span>
-              </div>
-
-              <p className="text-sm md:text-base text-gray-400 leading-relaxed mb-6">{featured.description}</p>
-
-              <div className="flex flex-wrap gap-1.5 mb-8">
-                {featured.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2.5 py-0.5 text-[11px] rounded-full border"
-                    style={{ borderColor: "rgba(222,219,200,0.15)", color: "rgba(225,224,204,0.65)" }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <ProjectLinks project={featured} />
-            </div>
-          </motion.a>
-        )}
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-          {rest.map((project, index) => (
-            <motion.a
-              key={project.id}
-              href={project.link || project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative rounded-2xl overflow-hidden bg-[#101010]"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#0a0a0a]">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover opacity-75 group-hover:opacity-95 group-hover:scale-[1.06] transition-all duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                <span
-                  className="absolute top-4 left-4 font-serif italic text-3xl select-none"
-                  style={{ color: "rgba(225,224,204,0.18)" }}
-                >
-                  {String(index + 2).padStart(2, "0")}
-                </span>
-
-                <div className="absolute inset-x-0 bottom-0 p-5 translate-y-3 group-hover:translate-y-0 transition-transform duration-500 ease-out">
-                  <div className="flex items-start justify-between gap-3 mb-1.5">
-                    <h3 className="text-lg font-normal" style={{ color: "#E1E0CC" }}>
-                      {project.title}
-                    </h3>
-                    <span className="text-[10px] text-gray-500 font-mono whitespace-nowrap pt-1">{project.period}</span>
-                  </div>
-
-                  <p className="text-xs text-gray-400 leading-relaxed mb-3 line-clamp-2 opacity-0 group-hover:opacity-100 max-h-0 group-hover:max-h-16 transition-all duration-500">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {project.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-0.5 text-[10px] rounded-full border"
-                        style={{ borderColor: "rgba(222,219,200,0.15)", color: "rgba(225,224,204,0.65)" }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <ProjectLinks project={project} />
-                </div>
-              </div>
-            </motion.a>
+        <div className="border-b" style={{ borderColor: HAIRLINE }}>
+          {projects.map((project, index) => (
+            <ProjectRow key={project.id} project={project} index={index} />
           ))}
         </div>
       </div>

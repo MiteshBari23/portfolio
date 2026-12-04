@@ -47,6 +47,35 @@ export const portfolioData = {
 
   projects: [
     {
+      id: 6,
+      title: "FormBot",
+      subtitle: "Google Forms Auto-Filler · Chrome extension",
+      description: "Save your answers once, pick a schedule, and FormBot opens your recurring Google Forms (attendance, timesheets, check-ins), fills them in and submits them in the background.",
+      highlights: [
+        "Daily, weekly or one-time schedules with next-run and last-result status",
+        "Reads every question from a pasted link; date and time fields use the moment of filling",
+        "Warns when a form changes and never fills a missed run blindly",
+        "100% local: no servers, accounts or tracking, and zero dependencies"
+      ],
+      period: "Mar 2026 – Present",
+      version: "v1.4.2",
+      tags: ["JavaScript", "Chrome Extension", "Manifest V3", "Service Worker"],
+      github: "https://github.com/MiteshBari23/Formbot",
+      image: "/images/formbot.svg",
+      imageFit: "contain",
+      // Fill these in to show them on the site; empty values stay hidden.
+      installs: "",
+      install: {
+        chrome: "",
+        edge: "",
+        steps: [
+          "git clone https://github.com/MiteshBari23/Formbot.git",
+          "Open chrome://extensions and turn on Developer mode",
+          "Click Load unpacked and choose the formbot-extension folder"
+        ]
+      }
+    },
+    {
       id: 5,
       title: "Caraxes",
       description: "A Git-like version control system built from scratch in Go — supports repo init, staging, object storage, tree creation and commits.",
