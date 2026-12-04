@@ -66,13 +66,8 @@ export const portfolioData = {
       // Fill these in to show them on the site; empty values stay hidden.
       installs: "",
       install: {
-        chrome: "",
-        edge: "",
-        steps: [
-          "git clone https://github.com/MiteshBari23/Formbot.git",
-          "Open chrome://extensions and turn on Developer mode",
-          "Click Load unpacked and choose the formbot-extension folder"
-        ]
+        chrome: "https://chromewebstore.google.com/detail/formbot-%E2%80%93-google-forms-au/jfenkgkjmphoikdfedppnckmllknmdgh",
+        edge: "https://microsoftedge.microsoft.com/addons/detail/formbot-%E2%80%93-google-forms-au/gcndghpfohfnmkfhcikgembgohdhbian",
       }
     },
     {
