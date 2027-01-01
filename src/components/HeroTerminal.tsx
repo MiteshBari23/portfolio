@@ -82,7 +82,7 @@ export const HeroTerminal: React.FC = () => {
         </span>
       </div>
 
-      <div className="px-5 py-4 font-mono text-[12px] lg:text-[13px] leading-relaxed min-h-[13.5rem]" style={{ color: CREAM }}>
+      <div className="px-5 py-4 font-mono text-[12px] lg:text-[13px] leading-relaxed h-[12.5rem] overflow-hidden flex flex-col justify-end" style={{ color: CREAM }}>
         {done.map((step) => (
           <div key={step.cmd} className="mb-2">
             <div>

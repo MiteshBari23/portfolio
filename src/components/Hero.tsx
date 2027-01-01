@@ -58,10 +58,6 @@ export const Hero: React.FC = () => {
           </p>
         </div>
 
-        {/* Terminal — tablet/desktop, fills the space above the name */}
-        <div className="hidden md:block [@media(max-height:640px)]:!hidden absolute z-10 top-24 lg:top-28 left-6 md:left-10 w-[calc(100%-290px-6rem)] lg:w-[460px]">
-          <HeroTerminal />
-        </div>
 
         {/* Now card — tablet/desktop */}
         <div className="hidden md:block absolute z-10 top-24 right-6 md:right-10 w-[290px] lg:w-[340px]">
@@ -71,6 +67,10 @@ export const Hero: React.FC = () => {
         <div className="relative md:absolute md:bottom-0 left-0 right-0 px-6 md:px-10 pt-[30vh] md:pt-0 pb-8 md:pb-12">
           <div className="grid grid-cols-12 gap-4 md:gap-8 items-end">
             <div className="col-span-12 lg:col-span-8">
+              {/* Terminal sits in flow above the name so it can never overlap it */}
+              <div className="hidden md:block [@media(max-height:600px)]:!hidden mb-6 lg:mb-8 w-[calc(100%-322px)] lg:w-[460px]">
+                <HeroTerminal />
+              </div>
               <h1
                 className="font-medium leading-[0.85] tracking-[-0.07em] text-[22vw] sm:text-[20vw] md:text-[18vw] lg:text-[16vw] xl:text-[15vw]"
                 style={{ color: "#E1E0CC" }}

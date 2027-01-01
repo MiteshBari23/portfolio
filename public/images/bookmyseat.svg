@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-label="BookMySeat - event tickets with QR check-in">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18181b"><animate attributeName="stop-color" values="#18181b;#27272a;#1c1917;#18181b" dur="10s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#be185d"><animate attributeName="stop-color" values="#be185d;#b45309;#9d174d;#be185d" dur="10s" repeatCount="indefinite"/></stop>
+    </linearGradient>
+    <linearGradient id="crowd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a16207"/><stop offset=".5" stop-color="#57534e"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+    <pattern id="lights" x="0" y="0" width="10" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#fde68a" opacity=".7"/><circle cx="7" cy="6" r=".8" fill="#fef3c7" opacity=".5"/>
+    </pattern>
+    <pattern id="qr" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="#111"/><rect x="3" y="3" width="3" height="3" fill="#111"/>
+    </pattern>
+    <clipPath id="card"><rect x="560" y="40" width="290" height="200" rx="16"/></clipPath>
+    <clipPath id="typed"><rect x="586" y="112" width="0" height="14"><animate attributeName="width" values="0;0;60;60;0" keyTimes="0;.05;.2;.93;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>
+  </defs>
+  <rect width="900" height="280" rx="20" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".08">
+    <circle cx="80" cy="40" r="60"><animate attributeName="cy" values="40;60;40" dur="7s" repeatCount="indefinite"/></circle>
+    <circle cx="470" cy="250" r="90"><animate attributeName="cy" values="250;225;250" dur="9s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- ticket with QR -->
+  <g transform="translate(60 90)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-6 40 30;6 40 30;-6 40 30" dur="3.4s" repeatCount="indefinite"/>
+      <path d="M0 8 Q0 0 8 0 H72 Q80 0 80 8 V22 A8 8 0 0 0 80 38 V52 Q80 60 72 60 H8 Q0 60 0 52 V38 A8 8 0 0 0 0 22 Z" fill="#fff"/>
+      <line x1="50" y1="6" x2="50" y2="54" stroke="#d4d4d8" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="10" y="12" width="30" height="36" fill="url(#qr)"/>
+      <rect x="10" y="12" width="11" height="11" fill="#fff" stroke="#111" stroke-width="3"/>
+      <circle cx="65" cy="30" r="4" fill="#be185d"><animate attributeName="r" values="4;6;4" dur="1.4s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
+
+  <text x="170" y="125" fill="#fff" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="52" font-weight="800">BookMySeat</text>
+  <text x="172" y="160" fill="#fce7f3" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22">Events, tickets and QR check-in.</text>
+  <g font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#fff">
+    <rect x="172" y="186" width="108" height="30" rx="15" fill="#fff" fill-opacity=".2"/><text x="190" y="206">Spring Boot</text>
+    <rect x="290" y="186" width="88" height="30" rx="15" fill="#fff" fill-opacity=".2"/><text x="308" y="206">Keycloak</text>
+    <rect x="388" y="186" width="96" height="30" rx="15" fill="#fff" fill-opacity=".2"/><text x="406" y="206">QR tickets</text>
+  </g>
+
+  <!-- animated copy of the attendee page: search, pick the event, get a QR ticket, validate it -->
+  <rect x="560" y="40" width="290" height="200" rx="16" fill="#000"/>
+  <g clip-path="url(#card)" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <rect x="754" y="50" width="48" height="14" rx="4" fill="#18181b"/><text x="778" y="60" text-anchor="middle" font-size="7" font-weight="600" fill="#fff">Dashboard</text>
+    <rect x="806" y="50" width="34" height="14" rx="4" fill="#18181b"/><text x="823" y="60" text-anchor="middle" font-size="7" font-weight="600" fill="#fff">Log out</text>
+
+    <rect x="570" y="72" width="270" height="66" rx="6" fill="url(#crowd)"/>
+    <rect x="570" y="72" width="270" height="66" rx="6" fill="url(#lights)"/>
+    <rect x="570" y="72" width="270" height="66" rx="6" fill="#000" fill-opacity=".35"/>
+    <text x="582" y="100" font-size="11" font-weight="700" fill="#fff">Find Tickets to Your Next Event</text>
+    <rect x="582" y="108" width="150" height="18" rx="3" fill="#fff"/>
+    <text x="588" y="121" font-size="9" fill="#111" clip-path="url(#typed)">Big Concert</text>
+    <rect x="736" y="108" width="18" height="18" rx="3" fill="#18181b"/>
+    <circle cx="744" cy="116" r="3.5" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="747" y1="119" x2="750" y2="122" stroke="#fff" stroke-width="1.5"/>
+
+    <!-- event card -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.22;.27;.93;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="570" y="148" width="100" height="84" rx="6" fill="#fff"/>
+      <rect x="570" y="148" width="100" height="56" rx="6" fill="#1f2937"/>
+      <rect x="582" y="154" width="76" height="28" fill="#1e293b"/>
+      <g>
+        <rect x="586" y="158" width="6" height="5" rx="1" fill="#67e8f9"/><rect x="594" y="158" width="6" height="5" rx="1" fill="#a3e635"/><rect x="602" y="158" width="6" height="5" rx="1" fill="#67e8f9"/>
+        <rect x="616" y="158" width="6" height="5" rx="1" fill="#c084fc"/><rect x="624" y="158" width="6" height="5" rx="1" fill="#a3e635"/><rect x="632" y="158" width="6" height="5" rx="1" fill="#67e8f9"/>
+        <rect x="586" y="165" width="6" height="5" rx="1" fill="#a3e635"/><rect x="594" y="165" width="6" height="5" rx="1" fill="#67e8f9"/><rect x="624" y="165" width="6" height="5" rx="1" fill="#c084fc"/><rect x="632" y="165" width="6" height="5" rx="1" fill="#a3e635"/>
+      </g>
+      <path d="M570 204 Q580 186 592 204 Q604 188 616 204 Q630 186 644 204 Q656 190 670 204 Z" fill="#374151"/>
+      <text x="578" y="222" font-size="10" font-weight="600" fill="#111">Big Concert</text>
+      <rect x="569" y="147" width="102" height="86" rx="7" fill="none" stroke="#be185d" stroke-width="2" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.32;.36;.93;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- QR ticket -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.42;.48;.93;1" dur="8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 20;0 20;0 0;0 0" keyTimes="0;.42;.48;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="684" y="148" width="156" height="84" rx="8" fill="#fff"/>
+      <text x="694" y="166" font-size="10" font-weight="700" fill="#111">Big Concert</text>
+      <text x="694" y="180" font-size="7" fill="#71717a">Ticket ID</text>
+      <text x="694" y="190" font-size="7.5" font-family="'Cascadia Code',Consolas,monospace" fill="#111">a3f1-9c2e</text>
+      <rect x="784" y="158" width="46" height="46" fill="url(#qr)"/>
+      <rect x="784" y="158" width="14" height="14" fill="#fff" stroke="#111" stroke-width="3"/>
+      <rect x="816" y="158" width="14" height="14" fill="#fff" stroke="#111" stroke-width="3"/>
+      <rect x="784" y="190" width="14" height="14" fill="#fff" stroke="#111" stroke-width="3"/>
+      <rect x="782" y="180" width="50" height="2" fill="#22c55e" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.56;.58;.68;.7;1" dur="8s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="158;158;158;202;202;158" keyTimes="0;.56;.58;.68;.7;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.7;.74;.93;1" dur="8s" repeatCount="indefinite"/>
+        <rect x="694" y="206" width="60" height="16" rx="8" fill="#dcfce7"/>
+        <text x="724" y="217" text-anchor="middle" font-size="7.5" font-weight="700" fill="#15803d">✓ Validated</text>
+      </g>
+    </g>
+  </g>
+</svg>

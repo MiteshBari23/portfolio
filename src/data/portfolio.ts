@@ -77,7 +77,8 @@ export const portfolioData = {
       period: "2026",
       tags: ["Go", "Lipgloss", "SHA-1", "CLI"],
       github: "https://github.com/MiteshBari23/Caraxes",
-      image: "/images/caraxes.png",
+      image: "/images/caraxes.svg",
+      imageFit: "contain",
     },
     {
       id: 1,
@@ -87,7 +88,8 @@ export const portfolioData = {
       tags: ["MERN", "AI Chatbot", "Full-Stack", "MongoDB"],
       github: "https://github.com/MiteshBari23/EaseRentals",
       link: "https://easerentals.onrender.com",
-      image: "/images/easeRentals.png",
+      image: "/images/easerentals.svg",
+      imageFit: "contain",
     },
     {
       id: 2,
@@ -95,18 +97,20 @@ export const portfolioData = {
       description: "MediaPipe-driven URDF/3D robot controller built with React Three Fiber for real-time gesture manipulation.",
       period: "Jun 2025 – Aug 2025",
       tags: ["MediaPipe", "Three.js", "Realtime", "WebGL"],
-      github: "https://github.com/MiteshBari23/JAVA-2D-Game/tree/main/src",
+      github: "https://github.com/MiteshBari23/Full-Body-Controller",
       link: "https://robotmanipulator.vercel.app/",
-      image: "/images/urdf.png"
+      image: "/images/urdf.svg",
+      imageFit: "contain",
     },
     {
       id: 3,
       title: "Java 2D Game",
-      description: "Interactive 2D game built with Java and JavaFX — physics, collision detection and sprite animation from first principles.",
+      description: "Interactive 2D game built with Java and Swing — physics, collision detection and sprite animation from first principles.",
       period: "Apr 2025 – May 2025",
-      tags: ["Java", "JavaFX", "Game Dev", "OOP"],
+      tags: ["Java", "Swing", "Game Dev", "OOP"],
       github: "https://github.com/MiteshBari23/JAVA-2D-Game",
-      image: "/images/2dGame.png",
+      image: "/images/2dgame.svg",
+      imageFit: "contain",
     },
     {
       id: 4,
@@ -115,7 +119,8 @@ export const portfolioData = {
       period: "Dec 2025 – Jan 2026",
       tags: ["Java", "Spring Boot", "Postgres", "React", "TypeScript", "Keycloak"],
       github: "https://github.com/MiteshBari23/BookMySeat",
-      image: "/images/bookmyseat.png",
+      image: "/images/bookmyseat.svg",
+      imageFit: "contain",
     }
   ],
 

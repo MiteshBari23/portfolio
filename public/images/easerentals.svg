@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-label="EaseRentals - rental listings with a Gemini chatbot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9f1239"><animate attributeName="stop-color" values="#9f1239;#be123c;#e11d48;#9f1239" dur="10s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#fe424d"><animate attributeName="stop-color" values="#fe424d;#fb7185;#f43f5e;#fe424d" dur="10s" repeatCount="indefinite"/></stop>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset=".55" stop-color="#d6b98c"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+    <linearGradient id="desert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#f9a8d4"/><stop offset="1" stop-color="#a16207"/></linearGradient>
+    <linearGradient id="palace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".6" stop-color="#e2e8f0"/><stop offset="1" stop-color="#4d7c0f"/></linearGradient>
+    <radialGradient id="orb"><stop offset="0" stop-color="#e0e7ff"/><stop offset=".6" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></radialGradient>
+    <clipPath id="card"><rect x="560" y="40" width="290" height="200" rx="16"/></clipPath>
+  </defs>
+  <rect width="900" height="280" rx="20" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".08">
+    <circle cx="80" cy="40" r="60"><animate attributeName="cy" values="40;60;40" dur="7s" repeatCount="indefinite"/></circle>
+    <circle cx="470" cy="250" r="90"><animate attributeName="cy" values="250;225;250" dur="9s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- compass logo, as in the site navbar -->
+  <g transform="translate(60 80)">
+    <circle cx="40" cy="40" r="34" fill="none" stroke="#fff" stroke-width="7"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 40 40;40 40 40;-20 40 40;0 40 40" dur="5s" repeatCount="indefinite"/>
+      <path d="M54 26 L46 46 L26 54 L34 34 Z" fill="#fff"/>
+      <circle cx="40" cy="40" r="4" fill="#fe424d"/>
+    </g>
+  </g>
+
+  <text x="170" y="125" fill="#fff" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="52" font-weight="800">EaseRentals</text>
+  <text x="172" y="160" fill="#ffe4e6" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22">Book a stay, or just ask for one.</text>
+  <g font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#fff">
+    <rect x="172" y="186" width="62" height="30" rx="15" fill="#fff" fill-opacity=".2"/><text x="189" y="206">MERN</text>
+    <rect x="244" y="186" width="130" height="30" rx="15" fill="#fff" fill-opacity=".2"/><text x="262" y="206">Gemini chatbot</text>
+    <rect x="384" y="186" width="82" height="30" rx="15" fill="#fff" fill-opacity=".2"/><text x="402" y="206">Reviews</text>
+  </g>
+
+  <!-- animated copy of the All Listings page -->
+  <rect x="560" y="40" width="290" height="200" rx="16" fill="#fff"/>
+  <g clip-path="url(#card)" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <line x1="560" y1="72" x2="850" y2="72" stroke="#e5e7eb"/>
+    <circle cx="578" cy="56" r="7" fill="none" stroke="#fe424d" stroke-width="2"/>
+    <path d="M581 53 L579 58 L575 59 L577 54 Z" fill="#fe424d"/>
+    <text x="594" y="60" font-size="9" fill="#222">Home   All listings   Add new listings</text>
+    <text x="800" y="60" font-size="9" fill="#222">log in</text>
+    <text x="572" y="90" font-size="12" font-weight="600" fill="#222">All Listings</text>
+
+    <g>
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.02;.08;.93;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="572" y="98" width="82" height="66" rx="8" fill="url(#pool)"/>
+      <text x="572" y="177" font-size="8.5" font-weight="700" fill="#222">Lakeview Suite</text>
+      <text x="572" y="188" font-size="8" fill="#444">₹21,000 /night</text>
+    </g>
+    <g>
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.06;.12;.93;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="664" y="98" width="82" height="66" rx="8" fill="url(#desert)"/>
+      <path d="M672 150 L684 138 L696 150 Z M692 150 L706 136 L720 150 Z" fill="#f1f5f9"/>
+      <text x="664" y="177" font-size="8.5" font-weight="700" fill="#222">Desert Tent House</text>
+      <text x="664" y="188" font-size="8" fill="#444">₹10,000 /night</text>
+    </g>
+    <g>
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.1;.16;.93;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="756" y="98" width="82" height="66" rx="8" fill="url(#palace)"/>
+      <rect x="784" y="112" width="42" height="40" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="756" y="177" font-size="8.5" font-weight="700" fill="#222">Hera Palace</text>
+      <text x="756" y="188" font-size="8" fill="#444">₹55,997 /night</text>
+    </g>
+
+    <!-- the chatbot orb opens, the user asks, Gemini answers, the match is highlighted -->
+    <circle cx="828" cy="218" r="11" fill="url(#orb)">
+      <animate attributeName="r" values="10;12;10" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.25;.3;.93;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="660" y="120" width="150" height="86" rx="10" fill="#fff" fill-opacity=".85" stroke="#e5e7eb"/>
+      <rect x="668" y="128" width="134" height="26" rx="8" fill="#000"/>
+      <text x="676" y="145" font-size="9" fill="#fff">Stay with a pool under ₹25k?</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.42;.47;.93;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="668" y="160" width="134" height="38" rx="8" fill="#000"/>
+      <text x="676" y="175" font-size="9" fill="#fff">Try Lakeview Suite,</text>
+      <text x="676" y="189" font-size="9" fill="#fff">₹21,000 a night.</text>
+    </g>
+    <rect x="570" y="96" width="86" height="96" rx="9" fill="none" stroke="#fe424d" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;.4;1;1;0" keyTimes="0;.55;.6;.66;.72;.93;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
